@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vtalent Bank | Login</title>
+
+<style>
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* MAIN CONTAINER */
+.main{
+  min-height: 100vh;
+  padding: 30px 15px;
+  background-image: linear-gradient(to right, rgb(14,129,201), rgb(137,180,194));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* TITLE */
+.main h1{
+  color: white;
+  font-size: clamp(28px, 5vw, 50px);
+  text-shadow: 2px 2px 4px #000;
+  margin-bottom: 20px;
+}
+
+/* FORM WRAPPER */
+.form{
+  width: 100%;
+  max-width: 900px;
+  background-image: linear-gradient(to right, rgb(137,180,194), rgb(14,129,201));
+  border-radius: 25px;
+  padding: 60px;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* LEFT TEXT */
+.te{
+  flex: 1;
+  text-align: center;
+  color: white;
+}
+.te h1{
+  font-size: clamp(30px, 5vw, 60px);
+  text-shadow: 2px 2px 4px #000;
+}
+#y{ color: rgb(4,130,209); }
+
+/* LOGIN CARD */
+.cc{
+  flex: 1;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 30px;
+}
+
+.cc label{
+  font-size: 18px;
+}
+.cc input{
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  text-align: center;
+}
+.cc span{
+  font-size: 14px;
+}
+
+/* LOGIN BUTTON */
+#ss{
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  background-image: linear-gradient(to right, rgb(14,129,201), rgb(137,180,194));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#ss:hover{ transform: scale(1.05); }
+
+/* LINKS */
+.cc a{
+  display: block;
+  text-align: right;
+  margin-top: 5px;
+  text-decoration: none;
+  color: black;
+  font-size: 14px;
+}
+
+/* MOBILE */
+@media (max-width: 768px){
+  .form{ flex-direction: column; }
+}
+</style>
+
+<script>
+function Validate(input, errorElement, type){
+  const value = input.value.trim();
+  let pattern={
+    alpha:/^[A-Za-z0-9]+$/,
+    pswd:/^[0-9]{6,}$/
+  };
+
+  if(value === ""){
+    errorElement.innerHTML="This field is required";
+    errorElement.style.color="red";
+  }
+  else if(!pattern[type].test(value)){
+    errorElement.innerHTML="Invalid input";
+    errorElement.style.color="red";
+  }
+  else{
+    errorElement.innerHTML="";
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div class="main">
+  <h1>Welcome to Vtalent Bank</h1>
+
+  <div class="form">
+
+    <div class="te">
+      <h1>
+        <span id="y">Y</span><span>our</span>
+        <span> Trusted</span><br>
+        <span> Digital</span><br>
+        <span> Banking</span><br>
+        <span> Partner..</span>
+      </h1>
+    </div>
+
+    <!-- ✅ LOGIN FORM -->
+    <form class="cc" action="Login" method="post" autocomplete="off">
+
+      <label>Customer ID</label>
+      <input type="text"
+             name="customerId"
+             placeholder="Enter Customer ID"
+             autocomplete="off"
+             required
+             onkeyup="Validate(this,document.getElementById('nameError'),'alpha')">
+      <span id="nameError"></span><br>
+
+      <label>Password</label>
+      <input type="password"
+             name="password"
+             placeholder="Enter Password"
+             autocomplete="new-password"
+             required
+             onkeyup="Validate(this,document.getElementById('pswdError'),'pswd')">
+      <span id="pswdError"></span>
+
+      <a href="forgot.html">Forgot Password?</a>
+      <a href="Registration.html"><b>Create Account</b></a>
+
+      <input type="submit" value="Login" id="ss">
+    </form>
+
+  </div>
+</div>
+
+</body>
+</html>

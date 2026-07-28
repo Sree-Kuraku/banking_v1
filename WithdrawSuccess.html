@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .main{ 
+        text-align: center;
+        background: lightblue;
+        padding: 50px;
+        height: 625px;
+        border-radius: 25px;
+        background-image: linear-gradient(to right, rgb(14, 129, 201), rgb(137, 180, 194));
+    } 
+    button{
+        width: 200px;
+        height: 50px;
+        font-size: 20px;
+        border-radius: 25px;
+        margin-top: 50px;
+        background-image: linear-gradient(to right, rgb(137, 180, 194), rgb(14, 129, 201));
+        color: white;
+        cursor: pointer;
+        box-shadow: 2px 2px 4px #000000;
+        transition: transform 0.2s;
+    }  
+    button:hover{
+        transform: scale(1.05);
+    }
+    #red{
+        color: red;
+    }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="inn"></div>
+        <h1>Your withdrawal request has been successfully processed.</h1>
+        <table align="center">
+            <tr>
+                <th><h2>Account Balance :</h2></th>
+                <td><h2> $5,000</h2> </td>
+            </tr>
+        </table>
+        <button onclick="window.location.href='Withdraw.html'">Main </button>
+</body>
+        <!-- if condition invalid amount -->
+        <table align="center">
+        <tr>
+                <th><h2 id="red">Please Enter a Valid Amount</h2></th>
+            </tr>
+        </table>
+
+        <button onclick="window.location.href='Withdraw.html'">Try Again</button>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VTalent Bank | Secure Registration</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    background: linear-gradient(to right, #0E81C9, #89B4C2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+.header h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    text-shadow: 2px 2px 4px #000;
+}
+.header p {
+    font-size: 18px;
+}
+
+/* CARD */
+.card {
+    width: 100%;
+    max-width: 900px;
+    background: linear-gradient(to right, #89B4C2, #0E81C9);
+    padding: 30px;
+    border-radius: 25px;
+}
+
+.form-box {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+/* GRID */
+.row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+.field {
+    flex: 1;
+}
+
+label {
+    font-weight: bold;
+    color: #0E81C9;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+textarea {
+    resize: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #0E81C9;
+    outline: none;
+}
+
+/* ERROR */
+.error {
+    color: red;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* BUTTON */
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    background: #0E81C9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0b6aa5;
+}
+
+/* NOTE */
+.note {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #555;
+}
+
+@media (max-width: 700px) {
+    .row {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Welcome to VTalent Bank</h1>
+    <p>Your trusted digital banking partner</p>
+</div>
+
+<div class="card">
+<div class="form-box">
+<form onsubmit="return validateForm()">
+
+    <div class="row">
+        <div class="field">
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter full name">
+            <div class="error" id="nameErr"></div>
+        </div>
+        <div class="field">
+            <label>Date of Birth</label>
+            <input type="date" id="dob">
+            <div class="error" id="dobErr"></div>
+        </div>
+    </div>
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter email">
+    <div class="error" id="emailErr"></div>
+
+    <label>Mobile</label>
+    <input type="text" id="mobile" placeholder="10-digit mobile number">
+    <div class="error" id="mobileErr"></div>
+
+    <label>Address</label>
+    <textarea rows="3" id="address" placeholder="Enter address"></textarea>
+    <div class="error" id="addressErr"></div>
+
+    <div class="row">
+        <div class="field">
+            <label>PAN</label>
+            <input type="text" id="pan" placeholder="ABCDE1234F">
+            <div class="error" id="panErr"></div>
+        </div>
+        <div class="field">
+            <label>Aadhaar</label>
+            <input type="text" id="aadhaar" placeholder="12-digit Aadhaar">
+            <div class="error" id="aadhaarErr"></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <label>Password</label>
+            <input type="password" id="password">
+            <div class="error" id="passErr"></div>
+        </div>
+        <div class="field">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword">
+            <div class="error" id="confirmErr"></div>
+        </div>
+    </div>
+
+    <button type="submit">Create Secure Account</button>
+
+    <div class="note">
+        Account Number & ID will be generated automatically after registration
+    </div>
+
+</form>
+</div>
+</div>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    // Clear errors
+    document.querySelectorAll('.error').forEach(e => e.innerHTML = '');
+
+    const name = document.getElementById("name").value.trim();
+    const dob = document.getElementById("dob").value;
+    const email = document.getElementById("email").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const pan = document.getElementById("pan").value.trim();
+    const aadhaar = document.getElementById("aadhaar").value.trim();
+    const pass = document.getElementById("password").value;
+    const cpass = document.getElementById("confirmPassword").value;
+
+    if (name.length < 3) {
+        nameErr.innerHTML = "Name must be at least 3 characters";
+        valid = false;
+    }
+
+    if (!dob) {
+        dobErr.innerHTML = "Select date of birth";
+        valid = false;
+    }
+
+    if (!email.includes("@")) {
+        emailErr.innerHTML = "Enter valid email";
+        valid = false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+        mobileErr.innerHTML = "Enter valid 10-digit mobile number";
+        valid = false;
+    }
+
+    if (address.length < 5) {
+        addressErr.innerHTML = "Enter valid address";
+        valid = false;
+    }
+
+    if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) {
+        panErr.innerHTML = "Invalid PAN format";
+        valid = false;
+    }
+
+    if (!/^\d{12}$/.test(aadhaar)) {
+        aadhaarErr.innerHTML = "Invalid Aadhaar number";
+        valid = false;
+    }
+
+    if (pass.length < 6) {
+        passErr.innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    if (pass !== cpass) {
+        confirmErr.innerHTML = "Passwords do not match";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>

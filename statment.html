@@ -1,0 +1,138 @@
+<%@ page import="java.util.*, BankingProject.Entity.TransactionEntity" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, rgb(14,129,201), rgb(137,180,194));
+        }
+
+        .center-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 60px;
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            width: 260px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+        }
+
+        span {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            color: #0e81c9;
+        }
+
+        #options div {
+            padding: 10px;
+            cursor: pointer;
+            background: white;
+        }
+
+        #options div:hover {
+            background-color: #e3f2fd;
+        }
+
+        table {
+            margin-top: 30px;
+            width: 80%;
+            background-color: #ffffff;
+            border-collapse: collapse;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+        }
+
+        th {
+            background-color: #0e81c9;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f7fb;
+        }
+    </style>
+
+    <script>
+        function showMiniStatement() {
+            document.getElementById("table9").style.display = "table";
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="center-container">
+
+    <h2>Welcome to Statements</h2>
+
+    <ul>
+        <li>
+            <span onclick="showMiniStatement()">Mini Statement</span>
+        </li>
+    </ul>
+
+    <!-- Mini Statement -->
+    <table id="table9" style="display:none;">
+        <tr>
+            <th>Date & Time</th>
+            <th>Transaction</th>
+            <th>Balance After</th>
+        </tr>
+
+<%
+    List<TransactionEntity> txns =
+        (List<TransactionEntity>) request.getAttribute("transactions");
+
+    if (txns != null && !txns.isEmpty()) {
+        int count = 0;
+        for (TransactionEntity t : txns) {
+            if (count == 10) break;
+%>
+        <tr>
+            <td><%= t.getTxnDate() %></td>
+            <td><%= t.getTransactionType() %> - <%= t.getAmount() %></td>
+            <td><%= t.getBalanceAfter() %></td>
+        </tr>
+<%
+            count++;
+        }
+    } else {
+%>
+        <tr>
+            <td colspan="3" style="text-align:center;">No transactions found</td>
+        </tr>
+<%
+    }
+%>
+    </table>
+
+</div>
+
+</body>
+</html>

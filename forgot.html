@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vtalent Bank</title>
+
+<style>
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* MAIN */
+.main{
+  min-height: 100vh;
+  padding: 40px 15px;
+  background-image: linear-gradient(to right, rgb(14,129,201), rgb(137,180,194));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main h1{
+  color: white;
+  font-size: clamp(28px, 5vw, 50px);
+  text-shadow: 2px 2px 4px #000;
+  margin-bottom: 20px;
+}
+
+/* FORM CONTAINER */
+.form{
+  display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  background-image: linear-gradient(to right, rgb(137,180,194), rgb(14,129,201));
+  padding: 60px;
+  max-width: 900px;
+  border-radius: 25px;
+}
+
+/* LEFT TEXT */
+.te{
+    flex: 1;
+  text-align: center;
+  color: white;
+}
+
+.te h1{
+  font-size: clamp(30px, 5vw, 60px);
+  text-shadow: 2px 2px 4px #000;
+}
+
+#y{
+  color: rgb(4,130,209);
+}
+
+/* TEXT ANIMATION */
+.te h1 span{
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: wordFade 0.6s ease forwards;
+}
+
+@keyframes wordFade{
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.te h1 span:nth-child(1){animation-delay:0.2s}
+.te h1 span:nth-child(2){animation-delay:0.4s}
+.te h1 span:nth-child(3){animation-delay:0.6s}
+.te h1 span:nth-child(4){animation-delay:0.8s}
+.te h1 span:nth-child(5){animation-delay:1s}
+.te h1 span:nth-child(6){animation-delay:1.2s}
+
+/* CARD */
+.cc{
+    flex: 1;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  padding: 35px;
+  border-radius: 25px;
+}
+
+/* FORM ELEMENTS */
+.cc label{
+  font-size: 18px;
+}
+
+.cc input{
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  text-align: center;
+}
+
+.cc span{
+  font-size: 14px;
+}
+
+/* LINK */
+.cc a{
+  display: block;
+  text-align: right;
+  margin-top: 5px;
+  font-size: 14px;
+  color: black;
+  text-decoration: none;
+}
+
+/* BUTTON */
+#ss{
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background-image: linear-gradient(to right, rgb(14,129,201), rgb(137,180,194));
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#ss:hover{
+  transform: scale(1.05);
+}
+
+#ss:focus,
+#ss:active{
+  outline: none;
+  box-shadow: none;
+  transform: scale(1);
+}
+
+/* MOBILE */
+@media (max-width: 768px){
+  .form{
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+function validation(){
+  const name = document.getElementById("Username").value.trim();
+  const pswd = document.getElementById("Password").value.trim();
+
+  const iderror = document.getElementById("iderror");
+  const pswderror = document.getElementById("pswderror");
+
+  const pattern = {
+    alpha: /^[A-Za-z0-9]+$/,
+    pswd: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@_]{8,}$/
+  };
+
+  iderror.textContent = "";
+  pswderror.textContent = "";
+
+  let isValid = true;
+
+  if(!pattern.alpha.test(name)){
+    iderror.textContent = "Invalid Customer ID";
+    iderror.style.color = "red";
+    isValid = false;
+  }
+
+  if(!pattern.pswd.test(pswd)){
+    pswderror.textContent = "Password must be 8+ chars & include a number";
+    pswderror.style.color = "red";
+    isValid = false;
+  }
+
+  if(isValid){
+    alert("Password reset validation successful!");
+  }
+
+  return isValid;
+}
+</script>
+</head>
+
+<body>
+
+<div class="main">
+  <h1>Welcome to Vtalent Bank</h1>
+
+  <div class="form">
+    <div class="te">
+      <h1>
+        <span id="y">Y</span><span>our</span>
+        <span> Trusted</span><br>
+        <span> Digital</span><br>
+        <span> Banking</span><br>
+        <span> Partner..</span>
+      </h1>
+    </div>
+
+    <div class="cc">
+      <label>Customer ID</label>
+      <input type="text" id="Username" placeholder="Enter Customer ID">
+      <span id="iderror"></span>
+
+      <label>New Password</label>
+      <input type="password" id="Password" placeholder="Enter Password">
+      <span id="pswderror"></span><br><br>
+
+      <!-- BUTTON FIXED -->
+      <button type="button" id="ss" onclick="validation()">Reset</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw</title>
+    <style>
+    .main{
+        text-align: center;
+        background: lightblue;
+        padding: 50px;
+        height: 625px;
+        border-radius: 25px;
+        background-image: linear-gradient(to right, rgb(14, 129, 201), rgb(137, 180, 194));
+    }
+    .inmain{
+        background: rgb(26, 74, 106);
+        width: 520px;
+        height: 200px;
+        margin: 50px 0px 00px 390px;
+        padding: 30px;
+        border-radius: 25px;
+        text-align: left;
+        font-size: 20px; 
+        background-image: linear-gradient(to right, rgb(137, 180, 194), rgb(14, 129, 201));
+        color: white;
+
+    }
+    #A{
+        margin: 0px 0px 0px 130px;
+        font-size: 25px;
+        font-weight: bold;
+    }
+    #in{
+        width: 200px;
+        height: 30px;
+        border-radius: 15px;
+        text-align: center;
+        font-size: 15px;
+        margin: 0px 0px 0px 160px;
+    }
+    button{
+        width: 150px;
+        height: 40px;
+        font-size: 18px;
+        border-radius: 20px;
+        margin: 0px 0px 0px 190px;
+        background-image: linear-gradient(to right, rgb(137, 180, 194), rgb(14, 129, 201));
+        color: white;
+        cursor: pointer;
+        box-shadow: 2px 2px 4px #000000;
+        transition: transform 0.2s;
+    }
+    button:hover{
+        transform: scale(1.05);
+    }
+    h1{
+        margin: 0px 0px;
+        font-size: 50px;
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-shadow: 2px 2px 4px #000000;
+    }
+    </style>
+    <script>
+        function validate(input, errorElement, type) {
+            const value = input.value;
+            let pattern = { digit:/^[1-9]\d*$/ };
+            if (value === "") {
+                errorElement.innerHTML = "This field is required";
+                errorElement.style.color = "red";
+                return false;
+            } else if (!pattern[type].test(value)) {
+                errorElement.innerHTML = "Invalid input";
+                errorElement.style.color = "red";
+                return false;
+            } else {
+                errorElement.innerHTML = "Valid input";
+                errorElement.style.color = "green";
+                return true;
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="main">
+        <h1>Vtalent bank</h1>
+        <form action="###" method="get">
+        <div class="inmain">
+            <label id="A"> Enter withdrawal amount</label><br><br>
+            <input type="text" placeholder="Amount" id="in" onkeyup="validate(this,error,'digit')"><br><span id="error"></span><br>
+            <button onclick="window.location.href='Withdraw.html'">Withdraw</button>
+        </div>
+        </form>
+    </div>
+</body>
+</html>
